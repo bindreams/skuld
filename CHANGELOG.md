@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-24
+
 ### Fixed
 
 - **The printed form of `TestMetadata` and `FixtureMetadata` keeps `\r`.** A
