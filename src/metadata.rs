@@ -76,7 +76,7 @@ impl FixtureMetadata {
 
 impl fmt::Display for FixtureMetadata {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let yaml = yaml_serde::to_string(self).map_err(|_| fmt::Error)?;
+        let yaml = yaml_serde::to_string(self).expect("metadata serializes to YAML");
         f.write_str(&yaml)
     }
 }
@@ -162,7 +162,7 @@ impl TestMetadata {
 
 impl fmt::Display for TestMetadata {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let yaml = yaml_serde::to_string(self).map_err(|_| fmt::Error)?;
+        let yaml = yaml_serde::to_string(self).expect("metadata serializes to YAML");
         f.write_str(&yaml)
     }
 }

@@ -79,6 +79,47 @@ requires:
     assert_eq!(fixture.to_string(), expected);
 }
 
+#[skuld::test]
+fn test_metadata_display_keeps_every_value() {
+    let test = TestMetadata {
+        name: "a_test".to_owned(),
+        module: "a::module".to_owned(),
+        display_name: None,
+        serial: String::new(),
+        labels: vec!["slow".to_owned()],
+        ignore: "no".to_owned(),
+        should_panic: "yes: one\r\ntwo".to_owned(),
+        fixtures: vec![FixtureMetadata {
+            name: "db".to_owned(),
+            scope: "test".to_owned(),
+            serial: String::new(),
+            deps: vec![],
+            labels: vec![],
+            type_name: "Db".to_owned(),
+            requires: vec![],
+        }],
+        requires: vec![],
+    };
+    let expected = r#"name: a_test
+module: a::module
+serial: ''
+labels:
+- slow
+ignore: no
+should_panic: "yes: one\r\ntwo"
+fixtures:
+- name: db
+  scope: test
+  serial: ''
+  deps: []
+  labels: []
+  type_name: Db
+  requires: []
+requires: []
+"#;
+    assert_eq!(test.to_string(), expected);
+}
+
 fn always_ok() -> Result<(), String> {
     Ok(())
 }

@@ -7,9 +7,10 @@ All notable changes to this project are documented in this file.
 ### Fixed
 
 - **The printed form of `TestMetadata` and `FixtureMetadata` keeps `\r`.** A
-  requirement's reason with Windows line endings lost it. The YAML has the
-  layout of 0.2.1 and earlier again: list items are not indented under their
-  key, quotes are single where possible, and it ends with a newline.
+  requirement's reason with Windows line endings lost it. The layout changes:
+  list items are not indented under their key, the text ends with a newline, and
+  strings such as `2020-01-01` or `1_000` are not quoted, so a YAML 1.1 reader
+  does not take them for strings.
 
 ### Changed
 
