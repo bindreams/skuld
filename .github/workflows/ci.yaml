@@ -54,7 +54,7 @@ jobs:
       # actionlint's shellcheck integration silently degrades if the binary is
       # missing (see prek.toml) — install it explicitly and verify.
       - name: Install shellcheck
-        uses: taiki-e/install-action@83ac0ad63c0167e6f06796fab0fce28db1bf3db0 # v2
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2
         with:
           tool: shellcheck@${{ steps.shellcheck-pin.outputs.version }}
 
@@ -146,7 +146,7 @@ jobs:
           pin-file: .github/release-toolchain
           targets: ${{ matrix.target }}
 
-      - uses: taiki-e/install-action@83ac0ad63c0167e6f06796fab0fce28db1bf3db0 # v2
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2
         with:
           tool: cargo-nextest@${{ env.NEXTEST_VERSION }}
 
@@ -200,7 +200,7 @@ jobs:
           pin-file: .github/release-toolchain
           targets: x86_64-unknown-linux-musl
 
-      - uses: taiki-e/install-action@83ac0ad63c0167e6f06796fab0fce28db1bf3db0 # v2
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2
         with:
           tool: cargo-nextest@${{ env.NEXTEST_VERSION }}
 

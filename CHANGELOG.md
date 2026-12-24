@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The printed form of `TestMetadata` and `FixtureMetadata` keeps `\r`.** A
+  requirement's reason with Windows line endings lost it. The layout changes:
+  list items are not indented under their key, the text ends with a newline, and
+  strings such as `2020-01-01` or `1_000` are not quoted, so a YAML 1.1 reader
+  does not take them for strings.
+
+### Changed
+
+- **`yaml_serde` replaces `serde_yml`,** which is unmaintained and brings in a
+  crate that `cargo audit` reports (RUSTSEC-2026-0333).
+
 ## [0.7.0] - 2026-11-12
 
 ### Breaking
