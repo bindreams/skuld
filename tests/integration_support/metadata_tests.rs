@@ -1,7 +1,7 @@
 //! Tests for the `metadata` fixture and the `TestMetadata` / `FixtureMetadata` types.
 
 use skuld::fixtures::metadata::metadata;
-use skuld::metadata::{FixtureMetadata, TestMetadata};
+use skuld::metadata::{FixtureMetadata, RequirementInfo, TestMetadata};
 
 #[skuld::test]
 fn metadata_has_test_name(#[fixture(metadata)] meta: &TestMetadata) {
@@ -47,6 +47,36 @@ fn fixture_metadata_from_registry() {
     assert!(fm.serial.is_empty());
     let yaml = fm.to_string();
     assert!(yaml.contains("test_name"));
+}
+
+#[skuld::test]
+fn fixture_metadata_display_keeps_every_value() {
+    let fixture = FixtureMetadata {
+        name: "db".to_owned(),
+        scope: "process".to_owned(),
+        serial: String::new(),
+        deps: vec!["tmp".to_owned()],
+        labels: vec![],
+        type_name: "Db".to_owned(),
+        requires: vec![RequirementInfo {
+            name: "docker".to_owned(),
+            met: false,
+            reason: Some("not running\r\nstart it".to_owned()),
+        }],
+    };
+    let expected = r#"name: db
+scope: process
+serial: ''
+deps:
+- tmp
+labels: []
+type_name: Db
+requires:
+- name: docker
+  met: false
+  reason: "not running\r\nstart it"
+"#;
+    assert_eq!(fixture.to_string(), expected);
 }
 
 fn always_ok() -> Result<(), String> {
