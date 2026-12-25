@@ -9,7 +9,7 @@ on:
 env:
   CARGO_TERM_COLOR: always
   # `.config/nextest.toml` requires the same nextest; one Renovate manager moves both.
-  NEXTEST_VERSION: "0.9.152"
+  NEXTEST_VERSION: "0.9.154"
 
 jobs:
   lint:
@@ -102,7 +102,7 @@ jobs:
 
       - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
-          prek-version: 0.5.12
+          prek-version: 0.6.1
 
   test:
     name: Test (${{ matrix.os }}/${{ matrix.arch }})
