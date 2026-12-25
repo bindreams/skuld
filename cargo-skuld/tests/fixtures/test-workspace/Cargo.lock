@@ -439,7 +439,7 @@ dependencies = [
 
 [[package]]
 name = "skuld"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "boolean_expression",
  "clap",
@@ -462,7 +462,7 @@ dependencies = [
 
 [[package]]
 name = "skuld-macros"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "proc-macro2",
  "quote",
