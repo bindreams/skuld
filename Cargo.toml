@@ -64,7 +64,7 @@ rustix = { version = "1", features = ["fs"] }
 #     io::stdout()/io::stderr(), which bypass the CRT fd table entirely.
 # We must swap both during capture or one stream silently escapes.
 libc = "0.2"
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Win32_System_Console",
     # FILE_SHARE_READ/FILE_SHARE_WRITE, for the global lock and per-test lock
     # files (src/coordination/lock.rs, registry.rs): opened without
